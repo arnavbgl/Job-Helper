@@ -38,13 +38,6 @@ export async function addNewCompany(token, _, companyData) {
   const cleanName = companyData.name.replace(/[^a-zA-Z0-9]/g, '-');
   const fileName = `logo-${random}-${cleanName}`;
 
-  console.log('Uploading file:', {
-    fileName,
-    fileSize: companyData.logo.size,
-    fileType: companyData.logo.type,
-    bucketName: 'company-logo'
-  });
-
   const { data: uploadData, error: storageError } = await supabase.storage
     .from("company-logo")
     .upload(fileName, companyData.logo, {
@@ -57,7 +50,6 @@ export async function addNewCompany(token, _, companyData) {
     throw new Error(`Error uploading Company Logo: ${storageError.message}`);
   }
 
-  console.log('Upload successful:', uploadData);
 
   const logo_url = `${supabaseUrl}/storage/v1/object/public/company-logo/${fileName}`;
 
